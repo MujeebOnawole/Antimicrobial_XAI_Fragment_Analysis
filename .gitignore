@@ -1,13 +1,7 @@
-# Claude Code local settings
+# =============================================================================
+# Tooling
+# =============================================================================
 .claude/
-
-# Archived/old files (not tracked)
-old/
-
-# Large raw CSV files (use .zip versions instead)
-raw_data/*.csv
-
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -16,19 +10,159 @@ __pycache__/
 env/
 venv/
 .env
-
-# Jupyter Notebooks
 .ipynb_checkpoints/
-
-# IDE
 .idea/
 .vscode/
 *.swp
 *.swo
-
-# OS
 .DS_Store
 Thumbs.db
 
-# Temporary/dated files
+# =============================================================================
+# Archived / scratch directories
+# =============================================================================
+old/
+unpacked_v6/
+unpacked_v7/
+figures_extracted/
+tables_extracted/
+
+# =============================================================================
+# Manuscript revision artefacts (private; not part of public repo)
+# =============================================================================
+revision_story_work/
+*.docx
+*.xlsx
+*.cdxml
+*.pptx
+manuscript_text.txt
+project_status.md
+plan.md
+meeting_notes_revised.md
+revision_summary_email.txt
+things\ to\ do.txt
+bridge\ conversion..txt
+Flowchart.png
+
+# HPC job logs
+slurm-*.out
+slurm-*.output
+slurm-*.error
+
+# Top-level scratch shell scripts
+/5_xai.sh
+/6_fragment_sets.sh
+/6_revision_v9_hpc.sh
+/install_umap_patch.sh
+
+# =============================================================================
+# Large raw / intermediate data
+# =============================================================================
+# Use the *.csv.zip versions instead
+raw_data/*.csv
+
+# HPC scripts and data (private; not part of public repo)
+hpc/
+hpc_revision_v9/
+
+# UMAP cache
+figures/figure1a_umap_cache.npz
+
+# Redundant intermediate / older figure versions (keep only latest v29 + standalone Figure 2)
+figures/Figure1A_COADD_ChEMBL_UMAP.png
+figures/Figure1A_UMAP_no_counts.png
+figures/Figure1A_UMAP_standalone.png
+figures/Figure1A_UMAP_with_counts.png
+figures/Figure1A_shared_coords.png
+figures/Figure1_AB_no_counts.png
+figures/Figure1_AB_panel.png
+figures/Figure1_AB_with_counts.png
+figures/Figure2_flowchart_revised.png
+figures/ecbd_101952_structure.png
+figures/ecbd_61717_structure.png
+
+# =============================================================================
+# Pre-revision (v9) SELECT-rules artefacts
+# Removed from the repo when the manuscript dropped the SELECT story.
+# Files kept on disk locally but no longer tracked.
+# =============================================================================
+# Radar / property-distribution figures
+figures/radar_plots/
+figures/distributions/
+
+# Property-decorated fragment tables
+**/*_with_properties.csv
+**/*_with_features.csv
+**/processed_fragments_*.csv
+
+# Cohen's d / permutation / pairwise statistical analysis outputs
+results/statistics/
+results/reports/
+results/conversion_analysis/
+results/revision_audit_summary.txt
+results/task1_analysis_results_summary.txt
+
+# SELECT-era analysis scripts
+scripts/extract_comprehensive_statistics.py
+scripts/analysis/chemical_convergence_hypothesis_test.py
+scripts/analysis/comprehensive_fragment_statistics.py
+scripts/analysis/consolidated_summary_table.py
+scripts/analysis/dual_active_summary_statistics.py
+scripts/analysis/dual_activity_analyzer.py
+scripts/analysis/dual_negative_analyzer.py
+scripts/analysis/negative_pathogen_analyzer.py
+scripts/analysis/pathogen_analyzer.py
+scripts/analysis/permutation_pathogen_analyzer.py
+scripts/analysis/single_pathogen_statistics.py
+scripts/analysis/triple_active_analyzer.py
+scripts/analysis/triple_active_analyzer2.py
+scripts/analysis/triple_active_statistics.py
+
+# SELECT-era visualization scripts (radar plot generators)
+scripts/visualization/*radar*.py
+scripts/visualization/regenerate_plots.py
+scripts/visualization/create_individual_figures.py
+
+# SELECT-era exemplar finders
+scripts/extraction/find_better_exemplar.py
+scripts/extraction/find_better_triple_exemplar.py
+scripts/extraction/find_dual_triple_exemplars.py
+scripts/extraction/find_sa_ca_exemplar.py
+
+# SELECT-era curated manuscript fragments
+data/manuscript/dual_active_fragments.csv
+data/manuscript/triple_active_fragments.csv
+data/manuscript/property_discrimination.csv
+data/manuscript/representative_fragments_for_manuscript.csv
+data/manuscript/manuscript_fragments_final.csv
+data/manuscript/final_manuscript_fragments.csv
+data/dual_pathogen/positive/dual_activity_examples1.csv
+
+# =============================================================================
+# Working scripts not yet promoted to the v24 production set
+# =============================================================================
+scripts/revision/
+scripts/revision_v9/
+scripts/add_baseline_to_manuscripts.py
+scripts/add_supplementary_tables.py
+scripts/apply_manuscript_revisions*.py
+scripts/create_figure2_pptx.py
+scripts/create_figures_package.py
+scripts/create_supplementary_package.py
+scripts/create_tables_package.py
+scripts/extract_docx_text.py
+scripts/extract_figures_to_docx.py
+scripts/extract_supplementary_tables.py
+scripts/extract_tables_to_docx.py
+scripts/fix_*.py
+scripts/rebuild_docx_packages.py
+scripts/task2b_move_attribution.py
+scripts/update_legends.py
+scripts/update_supporting_info_csvs.py
+
+# Temporary / dated files
 *-[0-9]*.csv
+
+# SQL query outputs (regenerable from the .sql files)
+sql/*.csv
+sql/*.txt
