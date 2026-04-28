@@ -89,22 +89,21 @@ fragments_analysis/
 │   ├── manuscript/                           # Compound exemplars used in the figures
 │   └── supplementary/                        # SI fragment tables (combined positive/negative)
 │
-├── sql/                                      # PostgreSQL extraction queries (source of truth)
-│   ├── single_pathogen/
-│   ├── dual_pathogen/
-│   ├── pan_pathogen/
-│   ├── fragment_table_v20{,_complete}.sql    # Table 4 counts
+├── sql/                                      # PostgreSQL extraction queries
+│   ├── single_pathogen/                      # Per-pathogen selective fragment queries
+│   ├── dual_pathogen/                        # Pairwise selective fragment queries
+│   ├── pan_pathogen/                         # Three-pathogen selective fragment queries
+│   ├── fragment_table.sql                    # Table 4 counts
 │   ├── table1_counts_no_support_threshold.sql
-│   ├── table5_sa_internal_consensus.sql
-│   ├── xai_filter_combination_analysis.sql
+│   ├── consensus_prediction_breakdown.sql    # 5-model consensus breakdown
+│   ├── xai_filter_combination_analysis.sql   # XAI filter decomposition
 │   ├── sa_xai_filter_full_analysis.sql
-│   ├── perfect_exemplars_v26.sql, extract_perfect_exemplars_v26{,_fast}.sql
-│   ├── exemplar_compounds_all_pathogens.sql
+│   ├── exemplar_compounds.sql, exemplar_compounds_all_pathogens.sql
 │   ├── figure6_compound_substituent_analysis.sql, figure6_conversion_detail_tables.sql
 │   └── verify_*.sql
 │
 ├── scripts/
-│   ├── analysis/                             # Local analysis utilities
+│   ├── analysis/                             # Fragment analysis
 │   │   ├── fragment_analysis.py
 │   │   ├── exemplar_fragment_analysis.py
 │   │   ├── analyze_exemplars.py
@@ -112,10 +111,7 @@ fragments_analysis/
 │   │   ├── xai_filter_without_unanimous.py   # XAI filter decomposition
 │   │   ├── xai_threshold_decomposition.py
 │   │   ├── total_dataset_baseline_comparison.py
-│   │   ├── positive_negative_statistical_comparison.py
-│   │   ├── check_ecbd_columns.py
-│   │   ├── explore_database_schema.py
-│   │   └── mine_conversion_pairs.py
+│   │   └── positive_negative_statistical_comparison.py
 │   ├── extraction/                           # Fragment and exemplar extractors
 │   │   ├── comprehensive_fragment_extractor.py
 │   │   ├── extract_exemplar_compounds.py
@@ -125,24 +121,20 @@ fragments_analysis/
 │       ├── exemplar_compound_fragment_images.py
 │       ├── dual_triple_exemplar_fragment_images.py
 │       ├── create_figure2_flowchart.py
-│       ├── generate_flowchart.py
-│       ├── figure6_exemplar_layout.py
-│       ├── fix_figures_3_4.py
-│       ├── generate_new_figures.py
-│       └── regenerate_overlay_80_percent.py
+│       └── figure6_exemplar_layout.py
 │
 └── figures/                                  # Publication figures
-    ├── Figure1A_UMAP_{no,with}_counts_v29.png      # Figure 1A — CO-ADD vs. ChEMBL UMAP
-    ├── Figure1_AB_{no,with}_counts_v29.png         # Figure 1 panel (A: UMAP, B: Venn)
-    ├── Figure2A_shared_coords.png                  # Figure 2A — Training vs. ECBD UMAP
-    ├── Figure2_flowchart.{png,pdf}                 # Methods flowchart
-    ├── attribution_distributions/                  # Per-pathogen attribution score distributions
-    ├── umap_v20/                                   # Figure 5/6 fragment UMAPs and ECBD validation
-    ├── exemplar_fragments/                         # Compound fragment colour maps
-    └── molecular_structures/                       # Exemplar 2D structures
+    ├── Figure1A_UMAP_{no,with}_counts.png    # Figure 1A — CO-ADD vs. ChEMBL UMAP
+    ├── Figure1_AB_{no,with}_counts.png       # Figure 1 panel (A: UMAP, B: Venn)
+    ├── Figure2A_shared_coords.png            # Figure 2A — Training vs. ECBD UMAP
+    ├── Figure2_flowchart.{png,pdf}           # Methods flowchart
+    ├── attribution_distributions/            # Per-pathogen attribution score distributions
+    ├── umap/                                 # Figure 5/6 fragment UMAPs, ECBD validation, exemplar attribution panels
+    ├── exemplar_fragments/                   # Compound fragment colour maps
+    └── molecular_structures/                 # Exemplar 2D structures
 ```
 
-Note: HPC-only scripts and large intermediate UMAP/Tanimoto outputs are excluded from this repository. The relevant SQL queries and local plotting scripts in `scripts/` together with the `raw_data/` zipped CSVs are sufficient to reproduce all of the published tables and figures.
+The SQL queries in `sql/` together with the zipped raw prediction CSVs in `raw_data/` are sufficient to reproduce the selective-fragment lists in `data/`, the supplementary tables in `data/supplementary/`, and the figures in `figures/`. HPC-only generation code for the large UMAP and Tanimoto-overlap embeddings is kept outside this repository.
 
 ## Raw data schema
 

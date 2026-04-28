@@ -68,18 +68,15 @@ hpc_revision_v9/
 # UMAP cache
 figures/figure1a_umap_cache.npz
 
-# Redundant intermediate / older figure versions (keep only latest v29 + standalone Figure 2)
+# Older / superseded intermediate figure versions (kept on disk, not in repo)
 figures/Figure1A_COADD_ChEMBL_UMAP.png
-figures/Figure1A_UMAP_no_counts.png
 figures/Figure1A_UMAP_standalone.png
-figures/Figure1A_UMAP_with_counts.png
 figures/Figure1A_shared_coords.png
-figures/Figure1_AB_no_counts.png
 figures/Figure1_AB_panel.png
-figures/Figure1_AB_with_counts.png
 figures/Figure2_flowchart_revised.png
 figures/ecbd_101952_structure.png
 figures/ecbd_61717_structure.png
+figures/umap_v20/
 
 # =============================================================================
 # Pre-revision (v9) SELECT-rules artefacts
