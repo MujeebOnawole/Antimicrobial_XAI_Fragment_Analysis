@@ -8,7 +8,7 @@ This repository contains the data analysis pipeline, extracted fragment datasets
 
 - **S. aureus** (Gram-positive bacteria)
 - **E. coli** (Gram-negative bacteria)
-- **C. albicans** (yeast)
+- **C. albicans** (Fungi)
 
 External validation is performed on ~100,000 high-throughput screening compounds from the European Chemical Biology Database (ECBD).
 
