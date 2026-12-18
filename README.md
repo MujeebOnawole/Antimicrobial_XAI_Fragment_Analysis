@@ -39,6 +39,32 @@ External validation is performed on ~100,000 high-throughput screening compounds
 | Specificity | 0.978 | 0.987 | 0.986 |
 | Enrichment over experimental hit-rate | **5.0×** (107 / 2,317) | **19.4×** (15 / 1,282) | **11.8×** (25 / 1,419) |
 
+### Values recomputed from the released checkpoints
+
+The files in [`reproducibility/`](reproducibility/) recompute the performance values from the released checkpoints (byte-identical to the checkpoints served by the web tool, MD5 in `webtool_checkpoint_md5.csv`), the released test split and the released ECBD predictions. Values in this repository are recomputed from the released checkpoints and data files, and the tables list the file that produced each number. Where a value differs slightly from the printed paper, this repository is the reference version.
+
+Selected five-model ensembles on the held-out test split, at the optimised thresholds (`webtool_metrics_selected_ensemble.csv`):
+
+| Metric | *S. aureus* | *E. coli* | *C. albicans* |
+|---|---|---|---|
+| ROC-AUC | 0.908 | 0.926 | 0.899 |
+| MCC | 0.636 | 0.692 | 0.643 |
+| F1-score | 0.860 | 0.825 | 0.793 |
+| Precision | 0.823 | 0.817 | 0.799 |
+| Recall | 0.900 | 0.833 | 0.787 |
+| Optimised threshold | 0.416 | 0.461 | 0.523 |
+
+ECBD, consensus prediction (all five models agree), from `ecbd_metrics_recomputed.csv`:
+
+| Metric | *S. aureus* | *E. coli* | *C. albicans* |
+|---|---|---|---|
+| Experimental actives / compounds | 939 / 100,582 | 61 / 100,890 | 151 / 100,840 |
+| Recall | 0.118 | 0.246 | 0.166 |
+| Precision | 0.047 | 0.012 | 0.015 |
+| Enrichment over experimental hit-rate | 5.1x (111 / 2,345) | 19.4x (15 / 1,282) | 10.2x (25 / 1,640) |
+
+ECBD values are computed by running the five deployed checkpoints of each pathogen on the full curated ECBD sets (`ecbd_metrics_recomputed.csv`, with per-compound predictions in `ecbd_predictions_*.csv.gz`). *E. coli* reproduces the printed table exactly. For *C. albicans*, the deployed ensemble flags 1,640 compounds by consensus against 1,420 in the printed table, with the same 25 true positives, so the enrichment is 10.2x against 11.8x. Test-split differences are in the second or third decimal for *E. coli* and *C. albicans*. For *S. aureus*, the test-split F1 is 0.860 here against 0.884 printed, and the printed ECBD denominators (100,280 and 100,769 compounds for *S. aureus* and *C. albicans*) come from analysis files that also dropped 302 and 71 compounds flagged inconclusive, while the full curated sets are 100,582 and 100,840 compounds (the counts in Table 4). The recomputed table uses the full curated sets. The ensemble members, thresholds and compound sets used at each stage of the analysis can differ in this way. None of these differences changes the conclusions: all three models reach ROC-AUC of 0.90 to 0.93 and MCC of 0.64 to 0.69 on the held-out test split, and consensus prediction raises the ECBD hit rate by 5.1x, 19.4x and 10.2x,.
+
 ### Fragment counts (Table 4)
 
 | Category | *S. aureus* | *E. coli* | *C. albicans* |

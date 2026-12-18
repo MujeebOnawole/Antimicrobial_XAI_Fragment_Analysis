@@ -1,0 +1,7 @@
+pathogen,method,n_total,n_active,threshold,n_flagged,TP,FP,TN,FN,recall,precision,specificity,F1,MCC,enrichment_factor,coverage
+S. aureus,average prediction,100582,939,0.4164,14149,276,13873,85770,663,0.2939,0.0195,0.8608,0.0366,0.0428,2.0895,1.0
+S. aureus,consensus prediction (all five models),100582,939,0.4164,2345,111,2234,97409,828,0.1182,0.0473,0.9776,0.0676,0.061,5.0703,0.4022
+E. coli,average prediction,100890,61,0.461,8183,21,8162,92667,40,0.3443,0.0026,0.9191,0.0051,0.0237,4.2445,1.0
+E. coli,consensus prediction (all five models),100890,61,0.461,1282,15,1267,99562,46,0.2459,0.0117,0.9874,0.0223,0.0512,19.3518,0.7143
+C. albicans,average prediction,100840,151,0.523,8559,51,8508,92181,100,0.3377,0.006,0.9155,0.0117,0.0351,3.9793,1.0
+C. albicans,consensus prediction (all five models),100840,151,0.523,1640,25,1615,99074,126,0.1656,0.0152,0.984,0.0279,0.0457,10.1801,0.4902
