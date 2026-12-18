@@ -205,6 +205,8 @@ pip install -r requirements.txt
 > <sup>1</sup>Centre for Superbug Solutions, Institute for Molecular Bioscience, The University of Queensland, Brisbane, QLD, Australia.
 > <sup>2</sup>ARC Centre for Agricultural and Environmental Solutions to Antimicrobial Resistance, Institute for Molecular Bioscience, The University of Queensland, Brisbane, QLD, Australia.
 
+Published as: Abdulmujeeb T. Onawole, Mark A. T. Blaskovich, Johannes Zuegg; Fragment-Based Explainable AI for Pathogen-Selective Antimicrobial Drug Design. ACS Infect. Dis. 2026; https://doi.org/10.1021/acsinfecdis.6c00325
+
 ## License
 
 MIT License
