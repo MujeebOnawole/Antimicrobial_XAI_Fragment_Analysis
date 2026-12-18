@@ -14,7 +14,7 @@ External validation is performed on ~100,000 high-throughput screening compounds
 
 > **Model checkpoints and data archive (Zenodo, cited in the paper):** [https://zenodo.org/records/18445864](https://zenodo.org/records/18445864)
 >
-> **Companion repository (model development and training):** [https://github.com/MujeebOnawole/Antimicrobial_XAI](https://github.com/MujeebOnawole/Antimicrobial_XAI)
+> **Model code (train the architecture on your own data):** [https://github.com/MujeebOnawole/Antimicrobial_XAI](https://github.com/MujeebOnawole/Antimicrobial_XAI)
 
 ## Key results
 
